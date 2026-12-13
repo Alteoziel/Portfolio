@@ -19,6 +19,8 @@ export type Project = {
   language: string | null;
   tags: string[];
   featured: boolean;
+  /** Lower shows first among featured projects. */
+  rank: number;
   pushedAt: string;
 };
 
@@ -33,6 +35,7 @@ type Overlay = {
   demoNote?: string;
   tags: string[];
   featured?: boolean;
+  rank?: number;
   hide?: boolean;
   homepage?: string;
   /** Private repos: show live demo only, no public GitHub link. */
@@ -71,6 +74,7 @@ const overlays: Record<string, Overlay> = {
     demoNote: "Opens on a sign-in screen.",
     tags: ["Next.js", "TypeScript", "Supabase", "Plaid", "installable app"],
     featured: true,
+    rank: 2,
     homepage: "https://budget-app-mauve-five.vercel.app",
   },
   "Kami-No-Ko": {
@@ -84,6 +88,7 @@ const overlays: Record<string, Overlay> = {
     demoNote: "Opens on a level picker. Choose your level to start.",
     tags: ["TypeScript", "Vite", "speech", "installable app"],
     featured: true,
+    rank: 4,
     homepage: "https://kami-no-ko.vercel.app",
     hideGithub: true,
   },
@@ -99,6 +104,7 @@ const overlays: Record<string, Overlay> = {
     demoNote: "Opens on a password screen, with the password shown on it.",
     tags: ["Next.js", "TypeScript", "games", "installable app"],
     featured: true,
+    rank: 3,
     homepage: "https://unlockstyleescaperooms.vercel.app",
     hideGithub: true,
   },
@@ -114,6 +120,7 @@ const overlays: Record<string, Overlay> = {
     // result: "",
     tags: ["Next.js", "TypeScript", "marketplace"],
     featured: true,
+    rank: 1,
     homepage: "https://once-it-works.vercel.app",
     hideGithub: true,
   },
@@ -234,6 +241,7 @@ function toProject(repo: GithubRepo): Project | null {
     language: repo.language,
     tags,
     featured: overlay?.featured ?? false,
+    rank: overlay?.rank ?? 99,
     pushedAt: repo.pushed_at,
   };
 }
@@ -282,6 +290,7 @@ export async function getProjects(): Promise<Project[]> {
 
   return projects.sort((a, b) => {
     if (a.featured !== b.featured) return a.featured ? -1 : 1;
+    if (a.rank !== b.rank) return a.rank - b.rank;
     return Date.parse(b.pushedAt) - Date.parse(a.pushedAt);
   });
 }
