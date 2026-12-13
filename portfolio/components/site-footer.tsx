@@ -1,34 +1,50 @@
 import { profile } from "@/lib/profile";
 
-const contacts = [
+type Contact = { href: string; label: string; external?: boolean };
+
+const contacts: Contact[] = [
   { href: `mailto:${profile.email}`, label: profile.email },
-  { href: profile.github, label: "GitHub", external: true },
   { href: profile.linkedin, label: "LinkedIn", external: true },
-  { href: profile.phoneHref, label: profile.phone },
+  { href: profile.github, label: "GitHub", external: true },
+  ...(profile.resumeUrl
+    ? [{ href: profile.resumeUrl, label: "Resume (PDF)", external: true }]
+    : []),
 ];
 
 export function SiteFooter() {
   return (
     <footer id="contact" className="border-t border-line bg-ink-2">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-6 py-16 sm:px-8 sm:py-20 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="font-mono text-[11px] tracking-[0.32em] text-copper uppercase">
-            Contact
-          </p>
-          <h2 className="mt-3 max-w-md font-serif text-4xl text-fog sm:text-5xl">
-            Say hello
-          </h2>
-          <p className="mt-4 max-w-md text-mist">
-            Open to collaboration, interesting problems, and a good trail
-            recommendation.
-          </p>
+      <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-20">
+        <p className="font-mono text-[11px] tracking-[0.32em] text-copper uppercase">
+          Contact
+        </p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="border border-line bg-panel/60 p-6 sm:p-8">
+            <h2 className="font-serif text-3xl text-fog sm:text-4xl">
+              Hiring for product or engineering?
+            </h2>
+            <p className="mt-4 text-base leading-7 text-mist">
+              I&apos;m graduating from {profile.school} in {profile.graduation}{" "}
+              and looking for product management and software engineering
+              roles. Email or LinkedIn is the fastest way to reach me.
+            </p>
+          </div>
+          <div className="border border-line bg-panel/60 p-6 sm:p-8">
+            <h2 className="font-serif text-3xl text-fog sm:text-4xl">
+              Have a problem worth building?
+            </h2>
+            <p className="mt-4 text-base leading-7 text-mist">
+              Tell me who has it and what it costs them today. I like turning
+              rough ideas into software people will pay for.
+            </p>
+          </div>
         </div>
-        <ul className="flex flex-col gap-3">
+        <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
           {contacts.map((item) => (
             <li key={item.label}>
               <a
                 href={item.href}
-                className="font-mono text-sm tracking-[0.08em] text-fog transition-colors hover:text-phosphor"
+                className="text-base text-fog underline decoration-line underline-offset-4 transition-colors hover:text-phosphor hover:decoration-phosphor"
                 {...(item.external
                   ? { target: "_blank", rel: "noreferrer" }
                   : {})}

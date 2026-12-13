@@ -28,13 +28,19 @@ export const metadata: Metadata = {
     template: "%s | Aedin Richardson",
   },
   description:
-    "Full-stack developer in Cedar City, Utah. Code. Circuits. AI. Portfolio of apps including Alte' Budgeting, Kami-No-Ko, Unlock Style Escape Rooms, and OnceItWorks.",
+    "Aedin Richardson designs products and ships them with AI. Software development senior at Southern Utah University, graduating spring 2027, with four live apps: OnceItWorks, Alte' Budgeting, Kami-No-Ko and Unlock Style Escape Rooms.",
   authors: [{ name: "Aedin Richardson" }],
   openGraph: {
-    title: "Aedin Richardson",
+    title: "Aedin Richardson, product builder",
     description:
-      "Full-stack developer building at the intersection of intelligent software, microcontrollers, and AI.",
+      "I design products and ship them with AI. Four live apps. Graduating spring 2027.",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Aedin Richardson, product builder",
+    description:
+      "I design products and ship them with AI. Four live apps. Graduating spring 2027.",
   },
 };
 

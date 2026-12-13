@@ -26,6 +26,16 @@ export function Header() {
               {link.label}
             </a>
           ))}
+          {profile.resumeUrl ? (
+            <a
+              href={profile.resumeUrl}
+              className="border border-phosphor/60 px-3 py-1 font-mono text-[11px] tracking-[0.18em] text-phosphor uppercase transition-colors hover:bg-phosphor hover:text-ink"
+              rel="noreferrer"
+              target="_blank"
+            >
+              Resume
+            </a>
+          ) : null}
           <a
             href={profile.github}
             className="hidden font-mono text-[11px] tracking-[0.18em] text-copper uppercase transition-colors hover:text-fog sm:inline"

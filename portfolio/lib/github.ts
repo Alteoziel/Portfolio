@@ -1,7 +1,19 @@
 export type Project = {
   repo: string;
   title: string;
+  /** One plain line on what it is and who it's for. */
+  subtitle: string | null;
   description: string;
+  /** Short state, for example "Live" or "Live in early access". */
+  status: string | null;
+  /** The problem and who has it. Only shown when filled in. */
+  problem: string | null;
+  /** The product or system-design call worth talking about. */
+  decision: string | null;
+  /** What happened: real users, usage or what you learned. Only shown when filled in. */
+  result: string | null;
+  /** What a visitor meets when they open the demo, so a sign-in never surprises them. */
+  demoNote: string | null;
   url: string | null;
   homepage: string | null;
   language: string | null;
@@ -12,7 +24,13 @@ export type Project = {
 
 type Overlay = {
   title: string;
+  subtitle?: string;
   description: string;
+  status?: string;
+  problem?: string;
+  decision?: string;
+  result?: string;
+  demoNote?: string;
   tags: string[];
   featured?: boolean;
   hide?: boolean;
@@ -39,35 +57,62 @@ const GITHUB_USER = "Alteoziel";
 const overlays: Record<string, Overlay> = {
   "Budget-App": {
     title: "Alte' Budgeting",
+    subtitle: "A phone-first budget for people who like the YNAB method.",
     description:
-      "Mobile-first personal budgeting PWA inspired by YNAB. Multi-budget sharing, percentage-based category assignment, Plaid bank sync, YNAB CSV import, passkeys, and an installable offline shell on Next.js and Supabase.",
-    tags: ["TypeScript", "Next.js", "Supabase", "Plaid", "PWA"],
+      "Share budgets with others, assign categories by percentage, sync your bank through Plaid, and bring your history over with a YNAB CSV import. Signs in with passkeys and installs like an app that works offline.",
+    status: "Live",
+    // TODO(Aedin): who wanted this and why YNAB didn't fit them (price, sharing, phone use).
+    // problem: "",
+    // TODO(Aedin): add your reason after "because", in your own words.
+    decision:
+      "Categories are funded by percentage of income instead of fixed dollar amounts.",
+    // TODO(Aedin): who uses it today, for example your household since a given month.
+    // result: "",
+    demoNote: "Opens on a sign-in screen.",
+    tags: ["Next.js", "TypeScript", "Supabase", "Plaid", "installable app"],
     featured: true,
     homepage: "https://budget-app-mauve-five.vercel.app",
   },
   "Kami-No-Ko": {
     title: "Kami-No-Ko",
+    subtitle: "A Japanese study app built for practice that sticks.",
     description:
-      "Japanese study PWA for playlist quizzes, focused reading and speaking drills, speech transcription grading, and whole-page book translation — built for practice that sticks.",
-    tags: ["TypeScript", "Vite", "PWA", "Speech"],
+      "Playlist quizzes, focused reading and speaking drills, grading of your spoken answers from a transcript, and whole-page book translation.",
+    status: "Live",
+    // TODO(Aedin): one line on what Irodori is, since the first screen names it.
+    // TODO(Aedin): the problem you were solving and your key design call.
+    demoNote: "Opens on a level picker. Choose your level to start.",
+    tags: ["TypeScript", "Vite", "speech", "installable app"],
     featured: true,
     homepage: "https://kami-no-ko.vercel.app",
     hideGithub: true,
   },
   UnlockStyleEscapeRooms: {
+    // TODO(Aedin): consider your own name here; "Unlock" is the name of a
+    // commercial card game series.
     title: "Unlock Style Escape Rooms",
+    subtitle: "Original escape-room card adventures you play in the browser.",
     description:
-      "Browser app for Unlock-style escape room card games. Original rooms, installable shell, and a door-to-door flow for playing through each scenario.",
-    tags: ["TypeScript", "Next.js", "Games", "PWA"],
+      "Pick a room, work through the cards and codes, and go door to door through each scenario. Installs like an app.",
+    status: "Live",
+    // TODO(Aedin): remove the password screen, or say here why it's there.
+    demoNote: "Opens on a password screen, with the password shown on it.",
+    tags: ["Next.js", "TypeScript", "games", "installable app"],
     featured: true,
     homepage: "https://unlockstyleescaperooms.vercel.app",
     hideGithub: true,
   },
   OnceItWorks: {
     title: "OnceItWorks",
+    subtitle: "Reserve the software you need. Pay once it works.",
     description:
-      "Marketplace for software specs with a decision date. Browse, attach interest without a charge, then pay on the builder's checkout when you choose — the platform never holds money.",
-    tags: ["TypeScript", "Next.js", "Marketplace"],
+      "A two-sided marketplace. Independent developers list the tools they're about to build, with a plain checklist of what \u201cdone\u201d means. Buyers reserve at today's price with no card, then test the delivery against that same checklist.",
+    status: "Live in early access, looking for its first users",
+    decision:
+      "The platform never touches the money. Builders sell through their own Polar, Lemon Squeezy, Creem or Gumroad checkout, so refunds and taxes stay with the payment provider.",
+    // TODO(Aedin): listings, reservations or builder conversations so far, once you have them.
+    // result: "",
+    tags: ["Next.js", "TypeScript", "marketplace"],
     featured: true,
     homepage: "https://once-it-works.vercel.app",
     hideGithub: true,
@@ -177,7 +222,13 @@ function toProject(repo: GithubRepo): Project | null {
   return {
     repo: repo.name,
     title,
+    subtitle: overlay?.subtitle ?? null,
     description,
+    status: overlay?.status ?? null,
+    problem: overlay?.problem ?? null,
+    decision: overlay?.decision ?? null,
+    result: overlay?.result ?? null,
+    demoNote: overlay?.demoNote ?? null,
     url: overlay?.hideGithub ? null : repo.html_url,
     homepage,
     language: repo.language,
