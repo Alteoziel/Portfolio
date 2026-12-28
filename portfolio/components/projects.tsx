@@ -1,8 +1,6 @@
 import type { Project } from "@/lib/github";
 import { profile } from "@/lib/profile";
 
-const ROLE = "Product, UX and system design; AI-assisted build";
-
 function ProjectLinks({ project }: { project: Project }) {
   return (
     <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -33,15 +31,6 @@ function ProjectLinks({ project }: { project: Project }) {
   );
 }
 
-function Detail({ label, children }: { label: string; children: string }) {
-  return (
-    <div className="grid gap-1 sm:grid-cols-[8.5rem_1fr] sm:gap-4">
-      <dt className="text-sm font-medium text-copper">{label}</dt>
-      <dd className="text-base leading-7 text-fog/90">{children}</dd>
-    </div>
-  );
-}
-
 export function Projects({ projects }: { projects: Project[] }) {
   const featured = projects.filter((project) => project.featured);
 
@@ -53,11 +42,11 @@ export function Projects({ projects }: { projects: Project[] }) {
         </p>
         <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="max-w-xl font-serif text-4xl text-fog sm:text-5xl">
-            Four products, live today
+            Things I&apos;ve built
           </h2>
           <p className="max-w-sm text-base text-mist">
-            For each one I owned the problem, the system design and the UX,
-            and directed AI tools to write the code.
+            All four are live. AI wrote most of the code. The calls under each
+            one are mine.
           </p>
         </div>
 
@@ -87,21 +76,31 @@ export function Projects({ projects }: { projects: Project[] }) {
               <p className="mt-4 max-w-3xl text-base leading-7 text-mist">
                 {project.description}
               </p>
-              <dl className="mt-6 grid max-w-3xl gap-3 border-t border-line pt-5">
-                {project.problem ? (
-                  <Detail label="Problem">{project.problem}</Detail>
-                ) : null}
-                <Detail label="My role">{ROLE}</Detail>
-                {project.decision ? (
-                  <Detail label="Key decision">{project.decision}</Detail>
-                ) : null}
-                {project.result ? (
-                  <Detail label="Result">{project.result}</Detail>
-                ) : null}
-                {project.tags.length > 0 ? (
-                  <Detail label="Built with">{project.tags.join(" · ")}</Detail>
-                ) : null}
-              </dl>
+              {project.decisions.length > 0 ? (
+                <div className="mt-6 max-w-3xl border-t border-line pt-5">
+                  <h4 className="text-sm font-medium text-copper">
+                    Calls I made
+                  </h4>
+                  <ul className="mt-3 space-y-3">
+                    {project.decisions.map((decision) => (
+                      <li
+                        key={decision}
+                        className="grid grid-cols-[1rem_1fr] gap-2 text-base leading-7 text-fog/90"
+                      >
+                        <span aria-hidden="true" className="text-phosphor">
+                          –
+                        </span>
+                        <span>{decision}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {project.tags.length > 0 ? (
+                <p className="mt-5 text-sm text-mist">
+                  Built with {project.tags.join(" · ")}
+                </p>
+              ) : null}
               <ProjectLinks project={project} />
             </article>
           ))}
@@ -113,7 +112,8 @@ export function Projects({ projects }: { projects: Project[] }) {
           rel="noreferrer"
           target="_blank"
         >
-          More experiments, mods and coursework on GitHub →
+          More on GitHub, including mods for Divinity: Original Sin 2 and
+          Dungeon Alchemist →
         </a>
       </div>
     </section>

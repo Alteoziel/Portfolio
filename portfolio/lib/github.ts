@@ -6,12 +6,8 @@ export type Project = {
   description: string;
   /** Short state, for example "Live" or "Live in early access". */
   status: string | null;
-  /** The problem and who has it. Only shown when filled in. */
-  problem: string | null;
-  /** The product or system-design call worth talking about. */
-  decision: string | null;
-  /** What happened: real users, usage or what you learned. Only shown when filled in. */
-  result: string | null;
+  /** Product and design calls Aedin made, in plain words. */
+  decisions: string[];
   /** What a visitor meets when they open the demo, so a sign-in never surprises them. */
   demoNote: string | null;
   url: string | null;
@@ -29,9 +25,7 @@ type Overlay = {
   subtitle?: string;
   description: string;
   status?: string;
-  problem?: string;
-  decision?: string;
-  result?: string;
+  decisions?: string[];
   demoNote?: string;
   tags: string[];
   featured?: boolean;
@@ -60,33 +54,35 @@ const GITHUB_USER = "Alteoziel";
 const overlays: Record<string, Overlay> = {
   "Budget-App": {
     title: "Alte' Budgeting",
-    subtitle: "A phone-first budget for people who like the YNAB method.",
+    subtitle: "A budgeting app for your phone that works like YNAB.",
     description:
-      "Share budgets with others, assign categories by percentage, sync your bank through Plaid, and bring your history over with a YNAB CSV import. Signs in with passkeys and installs like an app that works offline.",
-    status: "Live",
-    // TODO(Aedin): who wanted this and why YNAB didn't fit them (price, sharing, phone use).
-    // problem: "",
-    // TODO(Aedin): add your reason after "because", in your own words.
-    decision:
-      "Categories are funded by percentage of income instead of fixed dollar amounts.",
-    // TODO(Aedin): who uses it today, for example your household since a given month.
-    // result: "",
-    demoNote: "Opens on a sign-in screen.",
-    tags: ["Next.js", "TypeScript", "Supabase", "Plaid", "installable app"],
+      "You can share a budget with someone, split your income into categories by percentage, sync your bank, and bring your old YNAB history with you. It installs on your phone like a normal app.",
+    status: "Live, with a demo you can try without an account",
+    decisions: [
+      "Budget by percentage. Instead of typing a dollar amount into every category, you set a percent and new money gets split for you.",
+      "Cut it back. It started to feel cluttered, so in December I took a lot off the screen to make it simpler.",
+      "Make it open fast. It shows what's saved on your phone first, then syncs your bank in the background.",
+    ],
+    demoNote: "The demo uses made-up money and needs no account.",
+    tags: ["Next.js", "TypeScript", "Supabase", "Plaid"],
     featured: true,
     rank: 2,
-    homepage: "https://budget-app-mauve-five.vercel.app",
+    homepage: "https://budget-app-mauve-five.vercel.app/demo/budget",
   },
   "Kami-No-Ko": {
     title: "Kami-No-Ko",
-    subtitle: "A Japanese study app built for practice that sticks.",
+    subtitle:
+      "A Japanese study app that goes alongside Irodori, the Japan Foundation's free course.",
     description:
-      "Playlist quizzes, focused reading and speaking drills, grading of your spoken answers from a transcript, and whole-page book translation.",
+      "Short lessons where you hear, read, say and write each phrase, spaced review so things stick, and speaking practice that's graded on what you actually say.",
     status: "Live",
-    // TODO(Aedin): one line on what Irodori is, since the first screen names it.
-    // TODO(Aedin): the problem you were solving and your key design call.
-    demoNote: "Opens on a level picker. Choose your level to start.",
-    tags: ["TypeScript", "Vite", "speech", "installable app"],
+    decisions: [
+      "No streaks or points. It tracks how much Japanese you take in compared to how much you can actually produce, because that's what matters.",
+      "One clear next step. The home screen picks one thing to do next, like reviewing cards that are due, instead of asking what you want to work on.",
+      "Link, don't copy. The textbooks stay on the Japan Foundation's site. The app links to them and only uses its own practice.",
+    ],
+    demoNote: "It opens on a level picker. Pick your level to start.",
+    tags: ["TypeScript", "Vite", "speech"],
     featured: true,
     rank: 4,
     homepage: "https://kami-no-ko.vercel.app",
@@ -96,13 +92,17 @@ const overlays: Record<string, Overlay> = {
     // TODO(Aedin): consider your own name here; "Unlock" is the name of a
     // commercial card game series.
     title: "Unlock Style Escape Rooms",
-    subtitle: "Original escape-room card adventures you play in the browser.",
+    subtitle: "Escape-room card games you play on your phone, solo or with friends.",
     description:
-      "Pick a room, work through the cards and codes, and go door to door through each scenario. Installs like an app.",
+      "I make the games with a separate tool of mine and publish them straight into the app. You can play solo or host a game for friends to join.",
     status: "Live",
-    // TODO(Aedin): remove the password screen, or say here why it's there.
-    demoNote: "Opens on a password screen, with the password shown on it.",
-    tags: ["Next.js", "TypeScript", "games", "installable app"],
+    decisions: [
+      "Keep the answers off your phone. The game's rules run on the server, so the solutions never get sent to your browser.",
+      "Make spoilers hard to hit by accident. The answer key asks twice before it opens.",
+    ],
+    demoNote:
+      "It's meant to be private, so it opens on a password screen. The password is shown right there.",
+    tags: ["Next.js", "TypeScript", "Postgres"],
     featured: true,
     rank: 3,
     homepage: "https://unlockstyleescaperooms.vercel.app",
@@ -110,15 +110,16 @@ const overlays: Record<string, Overlay> = {
   },
   OnceItWorks: {
     title: "OnceItWorks",
-    subtitle: "Reserve the software you need. Pay once it works.",
+    subtitle: "See exactly what you're getting. Pay once it works.",
     description:
-      "A two-sided marketplace. Independent developers list the tools they're about to build, with a plain checklist of what \u201cdone\u201d means. Buyers reserve at today's price with no card, then test the delivery against that same checklist.",
-    status: "Live in early access, looking for its first users",
-    decision:
-      "The platform never touches the money. Builders sell through their own Polar, Lemon Squeezy, Creem or Gumroad checkout, so refunds and taxes stay with the payment provider.",
-    // TODO(Aedin): listings, reservations or builder conversations so far, once you have them.
-    // result: "",
-    tags: ["Next.js", "TypeScript", "marketplace"],
+      "A marketplace for small software tools. Developers post a tool they're about to build, with a checklist of what \u201cdone\u201d means. Buyers reserve it for free and only pay if it does the job. It's in early access and I'm looking for its first users.",
+    status: "Live in early access",
+    decisions: [
+      "Keep the money off the platform. I compared Stripe's setups with checkouts like Polar, Lemon Squeezy and Gumroad, and went with builders selling through their own checkout. That way the site never holds anyone's money, and refunds and sales tax stay with the checkout.",
+      "Let builders test before they build. A builder can see if people will reserve a tool before spending weeks making it.",
+      "Write decisions down. I keep dated notes on each big call, like refunds, fees and sales tax, so I can change my mind without losing track of why.",
+    ],
+    tags: ["Next.js", "TypeScript", "Postgres"],
     featured: true,
     rank: 1,
     homepage: "https://once-it-works.vercel.app",
@@ -232,9 +233,7 @@ function toProject(repo: GithubRepo): Project | null {
     subtitle: overlay?.subtitle ?? null,
     description,
     status: overlay?.status ?? null,
-    problem: overlay?.problem ?? null,
-    decision: overlay?.decision ?? null,
-    result: overlay?.result ?? null,
+    decisions: overlay?.decisions ?? [],
     demoNote: overlay?.demoNote ?? null,
     url: overlay?.hideGithub ? null : repo.html_url,
     homepage,

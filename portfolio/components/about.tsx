@@ -1,20 +1,5 @@
 import { hobbies, profile } from "@/lib/profile";
 
-const steps = [
-  {
-    label: "Find the problem",
-    copy: "Who has it, what they do today, and whether it's worth paying to solve.",
-  },
-  {
-    label: "Design the system",
-    copy: "Flows, data model, payments and edge cases, worked out before any code.",
-  },
-  {
-    label: "Ship with AI",
-    copy: "I direct AI coding tools to build it, review what they produce, and keep going until it works.",
-  },
-];
-
 export function About() {
   return (
     <section id="about" className="border-t border-line bg-ink">
@@ -24,29 +9,25 @@ export function About() {
             About
           </p>
           <h2 className="mt-3 font-serif text-4xl text-fog sm:text-5xl">
-            How I build
+            Hey, I&apos;m Aedin
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-8 text-fog/90">
-            {profile.method}
+            I&apos;m finishing a software development degree at{" "}
+            {profile.school}. I&apos;ll be upfront: AI writes most of my code.
+            What I&apos;m good at is figuring out what&apos;s worth building,
+            how it should work, and what could go wrong with it.
           </p>
-          <ol className="mt-8 max-w-xl space-y-5">
-            {steps.map((step, index) => (
-              <li key={step.label} className="grid grid-cols-[2rem_1fr] gap-3">
-                <span className="font-mono text-sm text-phosphor">
-                  0{index + 1}
-                </span>
-                <div>
-                  <p className="text-base font-medium text-fog">{step.label}</p>
-                  <p className="mt-1 text-base leading-7 text-mist">
-                    {step.copy}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-8 max-w-xl text-base leading-7 text-mist">
-            Software development senior at {profile.school}, graduating{" "}
-            {profile.graduation}. {profile.bio}
+          <p className="mt-4 max-w-xl text-base leading-7 text-mist">
+            Since AI writes the code, I don&apos;t just trust it. On my bigger
+            apps, every change has to pass automatic checks before it goes
+            live: security scans, tests that throw bad input at it, and a
+            review page where I approve or reject it.
+          </p>
+          {/* TODO(Aedin): confirm the student programmer job line, taken from
+              your August 2026 email to your advisor. */}
+          <p className="mt-4 max-w-xl text-base leading-7 text-mist">
+            I&apos;ve also worked as a student programmer for SUU, and honestly
+            I learned way more there than I would have on my own.
           </p>
         </div>
         <ul className="space-y-8 self-start border-l border-line pl-6 sm:pl-8">

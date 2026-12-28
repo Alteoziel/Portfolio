@@ -1,14 +1,11 @@
 export const profile = {
   name: "Aedin Richardson",
-  tagline: "Product · System design · Built with AI",
+  tagline: "Product · UX · System design",
   location: "Cedar City, Utah",
   headline:
-    "I find problems worth solving, design the system and the experience, and ship working software with AI writing the code.",
+    "I don't hand-write most of my code. I figure out what people actually need, design how it should work, and use AI to build it.",
   status:
-    "Software development senior at Southern Utah University, graduating spring 2027. Looking for product management and software engineering roles.",
-  method:
-    "I don't hand-write most of my code. I focus on what to build and why: the problem, who has it, the system design and the user experience. Then I direct AI coding tools to build it and keep working with them until it works. That way one person can ship real products, and four of mine are live today.",
-  bio: "I've been curious about how things work for as long as I can remember, from early game dev to animatronics. Outside of tech, you'll usually find me out on the trail, spending time with family, or playing board games.",
+    "I'm a software development senior at Southern Utah University, graduating in spring 2027, and I'm looking for product management or software engineering roles.",
   githubUser: "Alteoziel",
   github: "https://github.com/Alteoziel",
   linkedin: "https://www.linkedin.com/in/aedin-richardson",

@@ -21,21 +21,21 @@ export function SiteFooter() {
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <div className="border border-line bg-panel/60 p-6 sm:p-8">
             <h2 className="font-serif text-3xl text-fog sm:text-4xl">
-              Hiring for product or engineering?
+              Hiring?
             </h2>
             <p className="mt-4 text-base leading-7 text-mist">
-              I&apos;m graduating from {profile.school} in {profile.graduation}{" "}
-              and looking for product management and software engineering
-              roles. Email or LinkedIn is the fastest way to reach me.
+              I&apos;m graduating in {profile.graduation} and looking for
+              product management or software engineering roles. Email or
+              LinkedIn is the best way to reach me.
             </p>
           </div>
           <div className="border border-line bg-panel/60 p-6 sm:p-8">
             <h2 className="font-serif text-3xl text-fog sm:text-4xl">
-              Have a problem worth building?
+              Got an idea you want built?
             </h2>
             <p className="mt-4 text-base leading-7 text-mist">
-              Tell me who has it and what it costs them today. I like turning
-              rough ideas into software people will pay for.
+              Tell me who it&apos;s for and what&apos;s annoying about how they
+              do it now. I&apos;d love to hear it.
             </p>
           </div>
         </div>

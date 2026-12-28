@@ -13,13 +13,6 @@ const ctas: Cta[] = [
   { href: profile.github, label: "GitHub", external: true },
 ];
 
-const proof = [
-  "Pay-on-delivery software marketplace",
-  "Budgeting app with bank sync",
-  "Japanese study app",
-  "Escape-room card game",
-];
-
 export function Hero() {
   return (
     <section
@@ -44,19 +37,6 @@ export function Hero() {
         <p className="mt-4 max-w-2xl text-base leading-7 text-mist sm:text-lg">
           {profile.status}
         </p>
-        <ul
-          aria-label="Live products"
-          className="mt-6 flex max-w-3xl flex-wrap gap-2"
-        >
-          {proof.map((item) => (
-            <li
-              key={item}
-              className="border border-line bg-ink/60 px-3 py-1 text-sm text-mist backdrop-blur-sm"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
         <div className="mt-8 flex flex-wrap gap-3">
           {ctas.map((cta) => (
             <a
