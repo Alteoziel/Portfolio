@@ -13,12 +13,11 @@ export function About() {
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-8 text-fog/90">
             I&apos;m finishing a software development degree at{" "}
-            {profile.school}. I&apos;ll be upfront: AI writes most of my code.
-            What I&apos;m good at is figuring out what&apos;s worth building,
+            {profile.school}. What I&apos;m good at is figuring out what&apos;s worth building,
             how it should work, and what could go wrong with it.
           </p>
           <p className="mt-4 max-w-xl text-base leading-7 text-mist">
-            Since AI writes the code, I don&apos;t just trust it. On my bigger
+            Since AI writes my code, I don&apos;t just trust it. On my bigger
             apps, every change has to pass automatic checks before it goes
             live: security scans, tests that throw bad input at it, and a
             review page where I approve or reject it.

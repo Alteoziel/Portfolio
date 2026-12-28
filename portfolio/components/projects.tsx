@@ -45,8 +45,8 @@ export function Projects({ projects }: { projects: Project[] }) {
             Things I&apos;ve built
           </h2>
           <p className="max-w-sm text-base text-mist">
-            All four are live. AI wrote most of the code. The calls under each
-            one are mine.
+            All four are live. Under each one are the calls I made while
+            building it.
           </p>
         </div>
 
