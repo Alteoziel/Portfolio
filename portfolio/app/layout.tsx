@@ -28,19 +28,19 @@ export const metadata: Metadata = {
     template: "%s | Aedin Richardson",
   },
   description:
-    "Aedin Richardson designs products and ships them with AI. Software development senior at Southern Utah University, graduating spring 2027, with four live apps: OnceItWorks, Alte' Budgeting, Kami-No-Ko and Unlock Style Escape Rooms.",
+    "Aedin Richardson designs and launches apps. Software development senior at Southern Utah University, graduating spring 2027, with four live apps: OnceItWorks, Alte' Budgeting, Kami-No-Ko and Unlock Style Escape Rooms.",
   authors: [{ name: "Aedin Richardson" }],
   openGraph: {
     title: "Aedin Richardson, product builder",
     description:
-      "I design products and ship them with AI. Four live apps. Graduating spring 2027.",
+      "I design and launch apps. Four are live right now. Graduating spring 2027.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Aedin Richardson, product builder",
     description:
-      "I design products and ship them with AI. Four live apps. Graduating spring 2027.",
+      "I design and launch apps. Four are live right now. Graduating spring 2027.",
   },
 };
 

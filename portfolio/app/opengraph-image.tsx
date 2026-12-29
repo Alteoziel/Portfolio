@@ -43,7 +43,7 @@ export default function OpengraphImage() {
             color: "#6ee7a8",
           }}
         >
-          Product builder · 4 live apps · Built with AI
+          Product builder · 4 live apps
         </div>
         <div
           style={{

@@ -17,10 +17,9 @@ export function About() {
             how it should work, and what could go wrong with it.
           </p>
           <p className="mt-4 max-w-xl text-base leading-7 text-mist">
-            Since AI writes my code, I don&apos;t just trust it. On my bigger
-            apps, every change has to pass automatic checks before it goes
-            live: security scans, tests that throw bad input at it, and a
-            review page where I approve or reject it.
+            I use AI to write most of my code, and I check its work. On my
+            bigger apps, every change has to pass security scans, tests that
+            throw bad input at it, and my own review before it goes live.
           </p>
           {/* TODO(Aedin): confirm the student programmer job line, taken from
               your August 2026 email to your advisor. */}

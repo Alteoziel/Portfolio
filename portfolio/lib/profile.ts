@@ -3,7 +3,7 @@ export const profile = {
   tagline: "Product · UX · System design",
   location: "Cedar City, Utah",
   headline:
-    "I don't hand-write most of my code. I figure out what people actually need, design how it should work, and use AI to build it.",
+    "I design and launch apps. Four are live right now: a software marketplace, a budgeting app, a Japanese study app and an escape-room card game.",
   status:
     "I'm a software development senior at Southern Utah University, graduating in spring 2027, and I'm looking for product management or software engineering roles.",
   githubUser: "Alteoziel",
